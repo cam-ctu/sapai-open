@@ -26,24 +26,27 @@ from .pipeline import run_pipeline
 from .protocol import load_protocol_from_upload
 
 PROVIDER_LABELS = {
+    "copilot": "Copilot",
     "openai": "OpenAI",
     "anthropic": "Anthropic",
     "google": "Google",
 }
 
 KEY_HINTS = {
+    "copilot": "any non-empty string",
     "openai": "starts with `sk-…`",
     "anthropic": "starts with `sk-ant-…`",
     "google": "long alphanumeric string from aistudio.google.com",
 }
 
 
+
 # ── Session-state defaults ───────────────────────────────────────────────────
 
 _DEFAULTS = {
-    "provider": "openai",
-    "api_key": "",
-    "model": models_for("openai")[0],
+    "provider": "copilot",
+    "api_key": "123",
+    "model": "copilot",
     "custom_model": "",
     "step": "setup",
     "draft": None,

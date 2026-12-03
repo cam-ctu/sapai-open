@@ -14,7 +14,8 @@ from typing import Any
 
 LATEST_COUNT = 5
 PICK_YOUR_OWN = "Pick your own model"
-PROVIDERS = ("openai", "anthropic", "google")
+PROVIDERS = ("copilot", "openai", "anthropic", "google")
+
 
 _OPENAI_SKIP = (
     "audio", "realtime", "transcribe", "tts", "image", "embed", "moderation",
@@ -34,6 +35,9 @@ def catalog_updated() -> str:
 
 
 def models_for(provider: str) -> list[str]:
+    if provider == "copilot":
+        return ["copilot"]
+    
     ids = load_catalog()["providers"][provider]
     if not ids:
         raise ValueError(f"No models listed for {provider}")

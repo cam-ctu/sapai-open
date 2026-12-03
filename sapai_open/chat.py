@@ -34,6 +34,32 @@ class ChatBackend(Protocol):
     def get_response(self, prompt: str, system_message: str) -> str: ...
 
 
+# ── Copilot  ───────────────────────────────────────────────────────────────────
+
+
+class CopilotChat:
+    """ Interface using the https://github.com/sums001/Windows-Copilot-API
+        uses client/chat/complete methdo instead of reponse.
+    """
+
+    def __init__(self, model: str, api_key: str):
+        from openai import OpenAI
+
+        self.model = model
+        self.client = OpenAI( base_url="http://localhost:8000/v1",
+    api_key=api_key or "unused",)
+
+    def get_response(self, prompt: str, system_message: str) -> str:
+        messages = []
+        if system_message:
+            messages.append({"role": "system", "content": system_message})
+        messages.append({"role": "user", "content": prompt})
+
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+        )
+        return (response.choices[0].message.content or "").strip()
 # ── OpenAI ───────────────────────────────────────────────────────────────────
 
 
@@ -132,6 +158,8 @@ class ProviderChoice:
 
 
 def get_chat(choice: ProviderChoice) -> ChatBackend:
+    if choice.provider == "copilot":
+        return CopilotChat(model=choice.model, api_key=choice.api_key)
     if choice.provider == "openai":
         return OpenAIChat(model=choice.model, api_key=choice.api_key)
     if choice.provider == "anthropic":
