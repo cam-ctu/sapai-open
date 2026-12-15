@@ -1,0 +1,8 @@
+Review the template output
+Modify TEmplate to CCTU
+Start up instructions
+COmbine Windows_copilot and SapAI together into one app
+maybe use copilot python commands rather than OpenAI server
+
+INstallation instructions and test for other people
+

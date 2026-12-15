@@ -357,7 +357,7 @@ def _run_and_store(protocol_text: str) -> None:
     progress.empty()
     st.session_state.draft = draft
     st.session_state.model_label = f"{PROVIDER_LABELS[choice.provider]} · {choice.model}"
-    st.session_state.sap_docx_bytes = build_sap_docx(draft, st.session_state.model_label)
+    st.session_state.sap_docx_bytes = build_sap_docx(draft, st.session_state.model_label, chat=chat)
     st.session_state.sap_title = draft.trial_title or "SAP"
     st.session_state.step = "results"
     st.rerun()
