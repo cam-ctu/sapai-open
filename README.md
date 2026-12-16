@@ -1,3 +1,22 @@
+# Cambridge Set-up Instructions
+
+* Needs 2 tools to run at presetn (aim to combine together later). 
+* in windows copilot  - this is how the NHS copilot API is done.
+>  .\venv\Scripts\activate.bat
+> python app.py
+
+*  THere is a one-off virtual env create,  activated, pip -r install requirements.txt,  and then 
+> playwright install chromium
+# Sign in once: a browser opens, log into your Microsoft or Google account
+>python -m copilot login
+
+*  Then in sapai-open   - make sure you're in the Cambridge branch
+* (possibly setup steps one-off for venv, requirements)
+>  .\venv\Scripts\activate.bat
+> streamlit run streamlit_app.py
+* Use the tool in the browser.
+
+
 # SAPAI Open
 
 Paper-faithful open implementation of the **Statistical Analysis Plan AI (SAPAI)** pipeline.
