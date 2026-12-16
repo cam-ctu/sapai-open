@@ -1,0 +1,49 @@
+name: Sync Windows-Copilot-API
+
+on:
+  schedule:
+    # Runs every day at 08:00 UTC
+    - cron: '0 8 * * *'
+  workflow_dispatch: # Lets you trigger it manually from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sapai-open
+        uses: actions/checkout@v4
+        with:
+          ref: cambridge
+
+      - name: Clone upstream Windows-Copilot-API
+        run: |
+          git clone --depth 1 https://github.com /tmp/upstream
+
+      - name: Sync copilot folder and check requirements
+        run: |
+          # Replace local copilot/ folder with upstream copilot/
+          rm -rf copilot
+          cp -r /tmp/upstream/copilot ./copilot
+
+          # Save upstream requirements so you can review any changes in the PR
+          cp /tmp/upstream/requirements.txt ./copilot-requirements.txt
+
+      - name: Create Pull Request if changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: cambridge
+          branch: chore/sync-windows-copilot-api
+          commit-message: "chore: sync copilot/ and requirements from Windows-Copilot-API"
+          title: "chore: update Windows-Copilot-API (copilot/ & requirements)"
+          body: |
+            Automated daily sync from [`sums001/Windows-Copilot-API`](https://github.com).
+
+            ### What changed:
+            - Updated `copilot/` directory
+            - Updated `copilot-requirements.txt` (check if any new dependencies need to be merged into `requirements.txt`)
+          delete-branch: true
