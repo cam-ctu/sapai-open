@@ -21,7 +21,7 @@ jobs:
 
       - name: Clone upstream Windows-Copilot-API
         run: |
-          git clone --depth 1 https://github.com /tmp/upstream
+          git clone --depth 1 https://github.com/sums001/Windows-Copilot-API.git /tmp/upstream
 
       - name: Sync copilot folder and check requirements
         run: |
