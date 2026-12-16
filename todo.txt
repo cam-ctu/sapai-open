@@ -1,8 +1,12 @@
 Review the template output
 Modify TEmplate to CCTU
 Start up instructions
-COmbine Windows_copilot and SapAI together into one app
-maybe use copilot python commands rather than OpenAI server
+#COmbine Windows_copilot and SapAI together into one app
+#maybe use copilot python commands rather than OpenAI server
+ - The login gets fired up automatically
+- How to save the /session folder outside of the repo for indivudal users.
+Put into a docker image?
+
 
 INstallation instructions and test for other people
 

@@ -41,8 +41,20 @@ class CopilotChat:
     """ Interface using the https://github.com/sums001/Windows-Copilot-API
         uses client/chat/complete methdo instead of reponse.
     """
+    def __init__(self, model: str = "copilot", api_key: str = ""):
+        from copilot import CopilotClient
 
-    def __init__(self, model: str, api_key: str):
+        self.model = model
+        self.client = CopilotClient()  # automatically loads session/token.json
+
+    def get_response(self, prompt: str, system_message: str) -> str:
+        full_prompt = (
+            f"{system_message}\n\n{prompt}".strip() if system_message else prompt
+        )
+        reply = self.client.chat(full_prompt)
+        return (reply.text or "").strip()
+    
+    """ def __init__(self, model: str, api_key: str):
         from openai import OpenAI
 
         self.model = model
@@ -60,6 +72,7 @@ class CopilotChat:
             messages=messages,
         )
         return (response.choices[0].message.content or "").strip()
+     """   
 # ── OpenAI ───────────────────────────────────────────────────────────────────
 
 
