@@ -7,6 +7,12 @@ Start up instructions
 - How to save the /session folder outside of the repo for indivudal users.
 Put into a docker image?
 
+Add an interface to change the template file
+ADd an indicator button that it is producing the doc file 
 
 INstallation instructions and test for other people
 
+
+Change from being  a fork, to a regular chec/copy on parent repo.
+
+build docker image automatically/pull 
