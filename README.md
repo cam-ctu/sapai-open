@@ -7,7 +7,7 @@
 * from command line > docker compose -f sapai-compose.yml up
 * point your browser at "localhost:8501"
 
-
+## Running locally in python
 
 
 * Needs 2 tools to run at presetn (aim to combine together later). 
