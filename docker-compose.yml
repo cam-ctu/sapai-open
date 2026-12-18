@@ -1,7 +1,6 @@
 services:
   sapai-copilot:
-    build: .
-    image: sapai-copilot
+    image:  ghcr.io/cam-ctu/sapai-open:latest
     container_name: sapai-copilot
     user: "${UID:-1000}:${GID:-1000}"
     environment:

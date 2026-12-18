@@ -1,6 +1,8 @@
 name: Create and publish a Docker image
 
 on:
+  push:
+    branches: ['main']
   workflow_dispatch:
   
 
@@ -9,17 +11,40 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
+# Job 1: Manages the Release PR, CHANGELOG, and Git tags
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          release-type: simple
+
+
+
   build-and-push-image:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
       attestations: write
       id-token: write
+      artifact-metadata: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          # Checks out the exact release tag if created, otherwise defaults to current branch
+          ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
 
       - name: Log in to the Container registry
         uses: docker/login-action@v4
@@ -33,7 +58,11 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-
+          tags: |
+            type=semver,pattern={{version}},value=${{ needs.release-please.outputs.tag_name }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.release-please.outputs.tag_name }}
+            type=ref,event=branch
+            
       - name: Build and push Docker image
         id: push
         uses: docker/build-push-action@v7
