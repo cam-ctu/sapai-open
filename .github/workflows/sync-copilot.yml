@@ -15,10 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout sapai-open
-        uses: actions/checkout@v4
-        with:
-          ref: cambridge
-
+        uses: actions/checkout@v6
+        
       - name: Clone upstream Windows-Copilot-API
         run: |
           git clone --depth 1 https://github.com/sums001/Windows-Copilot-API.git /tmp/upstream
@@ -31,19 +29,47 @@ jobs:
 
           # Save upstream requirements so you can review any changes in the PR
           cp /tmp/upstream/requirements.txt ./copilot-requirements.txt
+      - name: Clone upstream sapai
+        run: |
+          git clone --depth 1 https://github.com/rct-sap-ai/sapai-open.git /tmp/sapai
+
+      - name: Sync sapai
+        run: |
+          rm -rf sapai_open_originals
+          cp -r /tmp/sapai/sapai_open  ./sapai_open_originals
+          for f in __init__.py model_catalog.py models_catalog.json pipeline.py prompts_paper_v1.py protocol.py; do
+            if [ -f "./sapai_open_originals/$f" ]; then
+              mv -f "./sapai_open_originals/$f" ./sapai_open/
+            fi
+          done 
+          rm -rf scripts
+          cp -r /tmp/sapai/scripts/ ./scripts
+          rm -rf tests
+          cp -r /tmp/sapai/tests/ ./tests
+          cp -f /tmp/sapai/pyproject.toml  ./pyproject.toml
+          cp -f /tmp/sapai/railway.json ./railway.json
+          cp -f /tmp/sapai/requirements.txt ./sapai-open-requirements.txt
+          cp /tmp/sapai/streamlit_app.py ./sapai_open_originals/streamlit_app.py
+
+
+
+
+
 
       - name: Create Pull Request if changed
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          base: cambridge
           branch: chore/sync-windows-copilot-api
-          commit-message: "chore: sync copilot/ and requirements from Windows-Copilot-API"
-          title: "chore: update Windows-Copilot-API (copilot/ & requirements)"
+          commit-message: "chore: sync copilot/ and requirements from Windows-Copilot-API and sapai_open from  rct-sap-ai/sapai-open"
+          title: "chore: update Windows-Copilot-API (copilot/ & requirements) and sapai_open from  rct-sap-ai/sapai-open "
           body: |
-            Automated daily sync from [`sums001/Windows-Copilot-API`](https://github.com).
+            Automated daily sync from [`sums001/Windows-Copilot-API`](https://github.com/sums001/Windows-Copilot-API) and [`rct-sap-ai/sapai-open`](https://github.com/rct-sap-ai/sapai-open)
 
             ### What changed:
             - Updated `copilot/` directory
             - Updated `copilot-requirements.txt` (check if any new dependencies need to be merged into `requirements.txt`)
+            - Updated `sapai_open` directory
+            - Updated `sapai-open-requirements.txt`
+            - Updated  `sapai_open-originals` directory
           delete-branch: true
