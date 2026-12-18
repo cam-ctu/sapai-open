@@ -34,6 +34,45 @@ class ChatBackend(Protocol):
     def get_response(self, prompt: str, system_message: str) -> str: ...
 
 
+# ── Copilot  ───────────────────────────────────────────────────────────────────
+
+
+class CopilotChat:
+    """ Interface using the https://github.com/sums001/Windows-Copilot-API
+        uses client/chat/complete methdo instead of reponse.
+    """
+    def __init__(self, model: str = "copilot", api_key: str = ""):
+        from copilot import CopilotClient
+
+        self.model = model
+        self.client = CopilotClient()  # automatically loads session/token.json
+
+    def get_response(self, prompt: str, system_message: str) -> str:
+        full_prompt = (
+            f"{system_message}\n\n{prompt}".strip() if system_message else prompt
+        )
+        reply = self.client.chat(full_prompt)
+        return (reply.text or "").strip()
+    
+    """ def __init__(self, model: str, api_key: str):
+        from openai import OpenAI
+
+        self.model = model
+        self.client = OpenAI( base_url="http://localhost:8000/v1",
+    api_key=api_key or "unused",)
+
+    def get_response(self, prompt: str, system_message: str) -> str:
+        messages = []
+        if system_message:
+            messages.append({"role": "system", "content": system_message})
+        messages.append({"role": "user", "content": prompt})
+
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+        )
+        return (response.choices[0].message.content or "").strip()
+     """   
 # ── OpenAI ───────────────────────────────────────────────────────────────────
 
 
@@ -79,13 +118,15 @@ class AnthropicChat:
         self.client = Anthropic(api_key=api_key)
 
     def get_response(self, prompt: str, system_message: str) -> str:
-        response = self.client.messages.create(
-            model=self.model,
-            max_tokens=self.max_tokens,
-            temperature=self.temperature,
-            system=system_message,
-            messages=[{"role": "user", "content": prompt}],
-        )
+        kwargs = {
+            "model": self.model,
+            "max_tokens": self.max_tokens,
+            "system": system_message,
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        if self.model == PAPER_MODELS["anthropic"]:
+            kwargs["temperature"] = self.temperature
+        response = self.client.messages.create(**kwargs)
         return (response.content[0].text or "").strip()
 
 
@@ -108,12 +149,12 @@ class GoogleChat:
         self.client = genai.Client(api_key=api_key)
 
     def get_response(self, prompt: str, system_message: str) -> str:
+        config = {"system_instruction": system_message}
+        if self.model == PAPER_MODELS["google"]:
+            config["temperature"] = self.temperature
         response = self.client.models.generate_content(
             model=self.model,
-            config=self._types.GenerateContentConfig(
-                system_instruction=system_message,
-                temperature=self.temperature,
-            ),
+            config=self._types.GenerateContentConfig(**config),
             contents=prompt,
         )
         return (response.text or "").strip()
@@ -130,6 +171,8 @@ class ProviderChoice:
 
 
 def get_chat(choice: ProviderChoice) -> ChatBackend:
+    if choice.provider == "copilot":
+        return CopilotChat(model=choice.model, api_key=choice.api_key)
     if choice.provider == "openai":
         return OpenAIChat(model=choice.model, api_key=choice.api_key)
     if choice.provider == "anthropic":

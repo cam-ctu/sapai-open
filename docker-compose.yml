@@ -1,0 +1,15 @@
+services:
+  sapai-copilot:
+    build: .
+    image: sapai-copilot
+    container_name: sapai-copilot
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - HOME=/tmp
+    ports:
+      - "8501:8501"
+      - "6080:6080"
+    volumes:
+      - ./session:/app/session
+
+

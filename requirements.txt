@@ -4,3 +4,8 @@ anthropic>=0.40,<1.0
 google-genai>=0.3,<2
 PyPDF2==3.0.1
 python-docx>=1.1,<2
+docxtpl>=0.18.0
+curl_cffi>=0.15
+playwright>=1.60
+fastapi>=0.110
+uvicorn>=0.29

@@ -1,0 +1,18 @@
+Review the template output
+Modify TEmplate to CCTU
+Start up instructions
+#COmbine Windows_copilot and SapAI together into one app
+#maybe use copilot python commands rather than OpenAI server
+ - The login gets fired up automatically
+- How to save the /session folder outside of the repo for indivudal users.
+Put into a docker image?
+
+Add an interface to change the template file
+ADd an indicator button that it is producing the doc file 
+
+INstallation instructions and test for other people
+
+
+Change from being  a fork, to a regular chec/copy on parent repo.
+
+build docker image automatically/pull 
