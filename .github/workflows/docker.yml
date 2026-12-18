@@ -41,7 +41,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           # Checks out the exact release tag if created, otherwise defaults to current branch
           ref: ${{ needs.release-please.outputs.tag_name || github.ref }}
