@@ -1,4 +1,4 @@
-name: Sync Windows-Copilot-API
+name: Sync Windows-Copilot-API and SAPAI-open
 
 on:
   schedule:
@@ -37,7 +37,7 @@ jobs:
         run: |
           rm -rf sapai_open_originals
           cp -r /tmp/sapai/sapai_open  ./sapai_open_originals
-          for f in __init__.py model_catalog.py models_catalog.json pipeline.py prompts_paper_v1.py protocol.py; do
+          for f in __init__.py  models_catalog.json pipeline.py prompts_paper_v1.py protocol.py; do
             if [ -f "./sapai_open_originals/$f" ]; then
               mv -f "./sapai_open_originals/$f" ./sapai_open/
             fi
