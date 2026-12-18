@@ -1,5 +1,15 @@
 # Cambridge Set-up Instructions
 
+## Docker
+
+* Copy/Download the file sapai-compose.yml  into your local private docker folder
+* create a folder in there called "session" . This stores tokens for copilot account so do not share or make accessible.
+* from command line > docker compose -f sapai-compose.yml up
+* point your browser at "localhost:8501"
+
+
+
+
 * Needs 2 tools to run at presetn (aim to combine together later). 
 * in windows copilot  - this is how the NHS copilot API is done.
 >  .\venv\Scripts\activate.bat

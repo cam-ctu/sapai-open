@@ -1,6 +1,7 @@
 services:
   sapai-copilot:
     image:  ghcr.io/cam-ctu/sapai-open:latest
+    pull_policy: always
     container_name: sapai-copilot
     user: "${UID:-1000}:${GID:-1000}"
     environment:
